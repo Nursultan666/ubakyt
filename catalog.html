@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services and team - Ubakyt</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34"><span>Ubakyt<small>salon booking · Bishkek</small></span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">Book</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="catalog.html" aria-current="page">Services &amp; team</a>
+      <a href="report.html">Report</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <h1>Services &amp; team</h1>
+      <p>Change prices and durations, add services and masters. Turn something off instead of deleting it, so old visits keep their data.</p>
+    </div>
+    <div id="notice"></div>
+
+    <div class="two">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Services</h2>
+          <button type="button" class="btn btn-main btn-small" id="newService">+ Add service</button>
+        </div>
+        <form id="serviceForm" class="editor" novalidate hidden>
+          <h3 id="serviceFormTitle">New service</h3>
+          <label for="sName">Name</label>
+          <input id="sName" name="name" type="text" maxlength="60">
+          <p class="field-error" data-error="name"></p>
+          <div class="row-3">
+            <div>
+              <label for="sCategory">Category</label>
+              <select id="sCategory" name="category"></select>
+              <p class="field-error" data-error="category"></p>
+            </div>
+            <div>
+              <label for="sDuration">Duration, min</label>
+              <select id="sDuration" name="duration_min"></select>
+              <p class="field-error" data-error="duration_min"></p>
+            </div>
+            <div>
+              <label for="sPrice">Price, som</label>
+              <input id="sPrice" name="price_som" type="number" min="50" max="100000" step="50" inputmode="numeric">
+              <p class="field-error" data-error="price_som"></p>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" name="active" checked> Clients can book it</label>
+          <div class="buttons">
+            <button type="submit" class="btn btn-main" id="saveService">Save service</button>
+            <button type="button" class="btn btn-ghost" data-close="serviceForm">Cancel</button>
+          </div>
+        </form>
+        <label class="inline">Category
+          <select id="categoryFilter"><option value="">All</option></select>
+        </label>
+        <div id="serviceList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Masters</h2>
+          <button type="button" class="btn btn-main btn-small" id="newMaster">+ Add master</button>
+        </div>
+        <form id="masterForm" class="editor" novalidate hidden>
+          <h3 id="masterFormTitle">New master</h3>
+          <div class="row-2">
+            <div>
+              <label for="mName">Name</label>
+              <input id="mName" name="name" type="text" maxlength="40">
+              <p class="field-error" data-error="name"></p>
+            </div>
+            <div>
+              <label for="mSkill">Works with</label>
+              <select id="mSkill" name="skill"></select>
+              <p class="field-error" data-error="skill"></p>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" name="active" checked> Works now (can be booked)</label>
+          <div class="buttons">
+            <button type="submit" class="btn btn-main" id="saveMaster">Save master</button>
+            <button type="button" class="btn btn-ghost" data-close="masterForm">Cancel</button>
+          </div>
+        </form>
+        <div id="masterList"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">Ubakyt · booking app for a beauty salon in Bishkek · made by Nursultan Namazbekov, 2026<br>
+    <span>Demo: the salon, masters, clients and phone numbers are invented.</span></footer>
+
+  <script type="module" src="js/pages/catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule - Ubakyt</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34"><span>Ubakyt<small>salon booking · Bishkek</small></span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">Book</a>
+      <a href="schedule.html" aria-current="page">Schedule</a>
+      <a href="catalog.html">Services &amp; team</a>
+      <a href="report.html">Report</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <h1>Schedule</h1>
+      <p>Mark visits as Done or No-show after they start, or cancel them.</p>
+    </div>
+    <div id="notice"></div>
+
+    <div class="toolbar panel">
+      <div class="day-nav">
+        <button type="button" class="btn btn-ghost" id="prevDay" aria-label="Previous day">&larr;</button>
+        <label class="sr-only" for="day">Day</label>
+        <input type="date" id="day">
+        <button type="button" class="btn btn-ghost" id="nextDay" aria-label="Next day">&rarr;</button>
+        <button type="button" class="btn btn-ghost" id="today">Today</button>
+      </div>
+      <div class="filters">
+        <label>Master
+          <select id="masterFilter"><option value="">All masters</option></select>
+        </label>
+        <label>Search client
+          <input id="search" type="search" placeholder="Name or phone, all days">
+        </label>
+      </div>
+    </div>
+
+    <p id="dayStats" class="stats-line"></p>
+    <div id="board"></div>
+  </main>
+
+  <footer class="foot">Ubakyt · booking app for a beauty salon in Bishkek · made by Nursultan Namazbekov, 2026<br>
+    <span>Demo: the salon, masters, clients and phone numbers are invented.</span></footer>
+
+  <script type="module" src="js/pages/schedule.js"></script>
+</body>
+</html>

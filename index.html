@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ubakyt - book a salon visit in Bishkek</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34"><span>Ubakyt<small>salon booking · Bishkek</small></span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html" aria-current="page">Book</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="catalog.html">Services &amp; team</a>
+      <a href="report.html">Report</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <h1>Book a visit</h1>
+      <p>Choose a service, a master and a free time. The salon works every day 09:00-20:00.</p>
+    </div>
+    <div id="notice"></div>
+
+    <div class="layout-book">
+      <form id="bookForm" class="panel" novalidate>
+        <fieldset>
+          <legend><span class="step">1</span> Service and master</legend>
+          <label for="service">Service</label>
+          <select id="service" name="service_id"></select>
+          <p class="field-error" data-error="service_id"></p>
+
+          <label for="master">Master</label>
+          <select id="master" name="master_id"></select>
+          <p class="field-error" data-error="master_id"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">2</span> Day and time</legend>
+          <label for="date">Day</label>
+          <input id="date" name="date" type="date">
+          <p class="field-error" data-error="date"></p>
+
+          <p class="label" id="slotsLabel">Free time</p>
+          <div id="slots" class="slots" role="radiogroup" aria-labelledby="slotsLabel"></div>
+          <input type="hidden" id="time" name="time">
+          <p class="field-error" data-error="time"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">3</span> Client</legend>
+          <label for="clientName">Name</label>
+          <input id="clientName" name="client_name" type="text" maxlength="60" autocomplete="name">
+          <p class="field-error" data-error="client_name"></p>
+
+          <label for="clientPhone">Phone</label>
+          <input id="clientPhone" name="client_phone" type="tel" inputmode="tel" placeholder="0555 123 456" autocomplete="tel">
+          <p class="field-error" data-error="client_phone"></p>
+
+          <label for="note">Note for the master (optional)</label>
+          <input id="note" name="note" type="text" maxlength="200" placeholder="e.g. short hair, sensitive skin">
+          <p class="field-error" data-error="note"></p>
+        </fieldset>
+
+        <button id="bookBtn" class="btn btn-main" type="submit">Book the visit</button>
+      </form>
+
+      <aside class="panel summary" aria-live="polite">
+        <h2>Your visit</h2>
+        <dl id="summary" class="facts"></dl>
+        <div id="confirmation"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">Ubakyt · booking app for a beauty salon in Bishkek · made by Nursultan Namazbekov, 2026<br>
+    <span>Demo: the salon, masters, clients and phone numbers are invented.</span></footer>
+
+  <script type="module" src="js/pages/book.js"></script>
+</body>
+</html>

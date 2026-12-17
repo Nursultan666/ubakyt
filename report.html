@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report - Ubakyt</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34"><span>Ubakyt<small>salon booking · Bishkek</small></span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">Book</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="catalog.html">Services &amp; team</a>
+      <a href="report.html" aria-current="page">Report</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="intro row-between">
+      <div>
+        <h1>Report for the owner</h1>
+        <p>Money, visits and busy hours. Use it to plan staff and prices.</p>
+      </div>
+      <label class="inline">Period
+        <select id="period">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="all">All time</option>
+        </select>
+      </label>
+    </div>
+    <div id="notice"></div>
+
+    <div id="kpis" class="kpis"></div>
+
+    <section class="panel advice">
+      <h2>What to do</h2>
+      <ul id="advice"></ul>
+    </section>
+
+    <div class="two">
+      <section class="panel"><h2>Money per day</h2><div id="byDay"></div></section>
+      <section class="panel"><h2>Visits by start hour</h2><div id="byHour"></div></section>
+      <section class="panel"><h2>Money by master</h2><div id="byMaster"></div></section>
+      <section class="panel"><h2>Most booked services</h2><div id="topServices"></div></section>
+    </div>
+  </main>
+
+  <footer class="foot">Ubakyt · booking app for a beauty salon in Bishkek · made by Nursultan Namazbekov, 2026<br>
+    <span>Demo: the salon, masters, clients and phone numbers are invented.</span></footer>
+
+  <script type="module" src="js/pages/report.js"></script>
+</body>
+</html>
