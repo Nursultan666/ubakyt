@@ -1,0 +1,11 @@
+{
+  "name": "ubakyt",
+  "version": "1.0.0",
+  "description": "Ubakyt - online booking and reports for a beauty salon in Bishkek",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node tests/rules.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}
